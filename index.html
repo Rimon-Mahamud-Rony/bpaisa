@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>লাইভ নোট-প্যাড</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" crossorigin="anonymous">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>tailwind.config={theme:{borderRadius:{none:'0',sm:'0',DEFAULT:'0',md:'0',lg:'0',xl:'0','2xl':'0','3xl':'0',full:'0'},extend:{fontFamily:{sans:['"Hind Siliguri"','sans-serif']}}}}</script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body class="font-sans">
+<div id="app" class="h-screen flex flex-col">
+  <div id="bar" class="flex flex-wrap items-center justify-between gap-2 px-4 py-2">
+    <h1 class="font-bold text-lg">📝 লাইভ নোট-প্যাড</h1>
+    <div class="flex items-center gap-2">
+      <button id="tg" data-t="green" class="rounded-full bg-emerald-500 ring-2 ring-white w-7 h-7" title="গ্রিন থিম"></button>
+      <button id="ts" data-t="sky" class="rounded-full bg-sky-300 ring-2 ring-white w-7 h-7" title="আকাশী থিম"></button>
+      <button id="tb" data-t="bw" class="bg-black ring-2 ring-white w-7 h-7" title="সাদা-কালো থিম"></button>
+      <button id="pdf" class="rounded-md bg-white text-slate-800 font-semibold px-3 py-1.5 text-sm hover:bg-slate-100">⬇ পিডিএফ ডাউনলোড</button>
+    </div>
+  </div>
+  <div class="flex-1 flex flex-col md:flex-row min-h-0">
+    <!-- EDIT -->
+    <div class="md:w-1/2 w-full overflow-y-auto p-3 space-y-3">
+      <section class="card border rounded-lg p-3 space-y-2">
+        <h2 class="font-bold">১. হেডার</h2>
+        <div class="flex items-end gap-2"><label class="lb block text-sm">লোগো <input id="logo" type="file" accept="image/*" class="block text-xs mt-1"></label><button id="logox" class="bg-red-500 hover:bg-red-700 text-white font-semibold cursor-pointer px-2 py-1 text-xs">মুছুন</button></div>
+        <input id="org" class="f" placeholder="প্রতিষ্ঠানের নাম" value="আদর্শ উচ্চ বিদ্যালয়">
+        <div class="grid grid-cols-2 gap-2">
+          <input id="addr" class="f" placeholder="ঠিকানা" value="ধানমন্ডি, ঢাকা">
+          <input id="web" class="f" placeholder="ওয়েবসাইট" value="www.adarsha.edu.bd">
+          <input id="ph" class="f" placeholder="ফোন" value="০১৭০০-০০০০০০">
+          <input id="em" class="f" placeholder="ইমেইল" value="info@adarsha.edu.bd">
+        </div>
+      </section>
+      <section class="card border rounded-lg p-3 space-y-2">
+        <h2 class="font-bold">২. মূল অংশ</h2>
+        <label class="lb block text-sm">ব্যাকগ্রাউন্ড ছবি
+          <input id="bg" type="file" accept="image/*" class="block text-xs mt-1">
+        </label>
+        <button id="bgx" class="bg-red-500 hover:bg-red-700 text-white font-semibold cursor-pointer px-2 py-1 text-xs">মুছুন</button>
+        <div class="grid grid-cols-2 gap-2">
+          <div><label class="lb text-sm flex items-center gap-1"><input id="uref" type="checkbox" checked> স্মারক নং</label><input id="ref" class="f" value="আউবি/২০২৬/০১"></div>
+          <div><label class="lb text-sm flex items-center gap-1"><input id="udt" type="checkbox" checked> তারিখ</label><input id="dt" type="date" class="f"></div>
+        </div>
+        <div class="flex flex-wrap gap-1 pt-1">
+          <button class="tb btn rounded px-2 py-1 text-sm font-bold" data-c="bold">B</button>
+          <button class="tb btn rounded px-2 py-1 text-sm italic" data-c="italic">I</button>
+          <button class="tb btn rounded px-2 py-1 text-sm underline" data-c="underline">U</button>
+          <button class="tb btn rounded px-2 py-1 text-sm" data-c="justifyLeft">⇤</button>
+          <button class="tb btn rounded px-2 py-1 text-sm" data-c="justifyCenter">↔</button>
+          <button class="tb btn rounded px-2 py-1 text-sm" data-c="justifyRight">⇥</button>
+          <button class="tb btn rounded px-2 py-1 text-sm" data-c="justifyFull">☰</button>
+          <button class="tb btn rounded px-2 py-1 text-sm" data-c="insertUnorderedList">• তালিকা</button>
+          <button class="tb btn rounded px-2 py-1 text-sm" data-c="insertOrderedList">১. তালিকা</button>
+          <select id="fs" class="f !w-auto"><option value="">সাইজ</option><option value="2">ছোট</option><option value="3">সাধারণ</option><option value="4">বড়</option><option value="5">অনেক বড়</option></select>
+        </div>
+        <div id="ed" contenteditable="true" class="f min-h-[220px] text-sm [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6"><div>বিষয়: বিবৃতি প্রদান প্রসঙ্গে।</div><div><br></div><div>এখানে আপনার বিবৃতি লিখুন। যা লিখবেন, ডান পাশের পেজে হুবহু তাই দেখা যাবে।</div></div>
+      </section>
+      <section class="card border rounded-lg p-3 space-y-2">
+        <div class="flex items-center justify-between"><h2 class="font-bold">৩. স্বাক্ষর</h2><button id="addsig" class="btn rounded px-2 py-1 text-sm">+ যোগ করুন</button></div>
+        <div id="sigs" class="space-y-2"></div>
+      </section>
+      <section class="card border rounded-lg p-3 space-y-2">
+        <h2 class="font-bold">৪. ফুটার</h2>
+        <div class="flex items-end gap-2"><label class="lb block text-sm">ফুটার লোগো <input id="flogo" type="file" accept="image/*" class="block text-xs mt-1"></label><button id="flogox" class="bg-red-500 hover:bg-red-700 text-white font-semibold cursor-pointer px-2 py-1 text-xs">মুছুন</button></div>
+        <input id="forg" class="f" placeholder="প্রতিষ্ঠানের নাম" value="আদর্শ উচ্চ বিদ্যালয়">
+      </section>
+    </div>
+    <!-- PREVIEW -->
+    <div id="pane" class="md:w-1/2 w-full overflow-auto p-4">
+      <div id="wrap" class="relative"><div id="pages" class="flex flex-col gap-4 w-[794px] origin-top-left"></div></div>
+    </div>
+  </div>
+</div>
+<div class="fixed -left-[9999px] top-0"><div id="off" class="w-[794px]"></div></div>
+
+<script>
+// পেজ পুরোপুরি লোড হলে নিচের সব কোড চালু হবে
+$(function(){
+
+// T: তিনটি থিমের (গ্রিন, আকাশী, সাদা-কালো) রঙের Tailwind ক্লাস
+const T={
+ green:{root:'bg-emerald-50',card:'bg-white border-emerald-200',bar:'bg-emerald-800 text-white',btn:'bg-emerald-700 hover:bg-emerald-800 text-white',inp:'border-emerald-300 focus:ring-emerald-500',lb:'text-emerald-900',pane:'bg-emerald-100',acc:'text-emerald-800',ln:'border-emerald-700'},
+ sky:{root:'bg-sky-50',card:'bg-white border-sky-200',bar:'bg-sky-600 text-white',btn:'bg-sky-600 hover:bg-sky-700 text-white',inp:'border-sky-300 focus:ring-sky-400',lb:'text-sky-900',pane:'bg-sky-100',acc:'text-sky-700',ln:'border-sky-500'},
+ bw:{root:'bg-neutral-100',card:'bg-white border-neutral-400',bar:'bg-black text-white',btn:'bg-black hover:bg-neutral-700 text-white',inp:'border-neutral-400 focus:ring-neutral-600',lb:'text-neutral-900',pane:'bg-neutral-300',acc:'text-black',ln:'border-black'}};
+// SEL: থিমের কোন রঙ কোন এলিমেন্টে বসবে
+const SEL={root:'#app',card:'.card',bar:'#bar',btn:'.btn',inp:'.f',lb:'.lb',pane:'#pane'};
+// F: ইনপুট বক্সের সাধারণ ডিজাইন; LST: তালিকার (বুলেট/নম্বর) ডিজাইন
+const F='w-full rounded-md border px-2 py-1.5 text-sm bg-white focus:outline-none focus:ring-2';
+const LST='[&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6';
+// S: আপলোড করা ছবি; cur: বর্তমান থিম; timer: দেরিতে রেন্ডার করার টাইমার
+const S={logo:'',flogo:'',bg:''}; let cur='green', timer;
+
+// bn: ইংরেজি সংখ্যাকে বাংলা সংখ্যায় রূপান্তর করে
+const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+// esc: ব্যবহারকারীর লেখাকে নিরাপদ করে, যাতে HTML হিসেবে না চলে
+const esc=s=>$('<i>').text(s).html();
+
+// img: আপলোড করা ছবি ফাইল পড়ে Data URL বানিয়ে cb ফাংশনে পাঠায়
+function img(file,cb){if(!file)return;const r=new FileReader();r.onload=e=>cb(e.target.result);r.readAsDataURL(file);}
+
+// blurImg: ব্যাকগ্রাউন্ড ছবিকে ঝাপসা ও হালকা করে, যাতে লেখা স্পষ্ট পড়া যায়
+function blurImg(src,cb){const im=new Image();im.onload=()=>{const sw=40,sh=Math.max(1,Math.round(sw*im.height/im.width)),bw=600,bh=Math.round(bw*im.height/im.width);
+ const s=document.createElement('canvas');s.width=sw;s.height=sh;s.getContext('2d').drawImage(im,0,0,sw,sh);
+ const b=document.createElement('canvas');b.width=bw;b.height=bh;const x=b.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(s,0,0,bw,bh);
+ x.fillStyle='rgba(255,255,255,.65)';x.fillRect(0,0,bw,bh);cb(b.toDataURL('image/jpeg',.8));};im.src=src;}
+
+// theme: পুরনো থিমের রঙ সরিয়ে নতুন থিমের রঙ বসায়
+function theme(t){const o=cur;cur=t;
+ $.each(SEL,(k,s)=>$(s).removeClass(T[o][k]).addClass(T[t][k]));
+ $('#tg').toggleClass('ring-4',t=='green');$('#ts').toggleClass('ring-4',t=='sky');$('#tb').toggleClass('ring-4',t=='bw');render();}
+
+// sigRow: স্বাক্ষরের জন্য নতুন একটি ইনপুট সারি যোগ করে
+function sigRow(){const $r=$(`<div class="sg border rounded-md p-2 grid grid-cols-2 gap-2">
+ <input class="f sn" placeholder="ব্যক্তির নাম (ভ্যালু)"><input class="f sd" placeholder="পদবী (কি)">
+ <div class="flex items-end gap-2"><label class="lb text-xs">সাক্ষর ছবি<input type="file" accept="image/*" class="si block text-xs"></label><button class="six bg-red-500 hover:bg-red-700 text-white font-semibold cursor-pointer px-2 py-1 text-xs">মুছুন</button></div>
+ <div class="flex items-center gap-1"><select class="f ss"><option value="12">১২</option><option value="14" selected>১৪</option><option value="16">১৬</option><option value="18">১৮</option></select>
+ <input type="color" class="sc h-8 w-10" value="#000000"><button class="rm btn rounded px-2 py-1 text-sm ml-auto">✕</button></div></div>`);
+ $r.find('.f').addClass(F+' '+T[cur].inp);$r.find('.lb').addClass(T[cur].lb);$r.find('.btn').addClass(T[cur].btn);
+ $('#sigs').append($r);}
+
+// hdr: পেজের হেডার (লোগো, প্রতিষ্ঠানের নাম, ঠিকানা) তৈরি করে
+function hdr(){const c=T[cur];
+ const info=['addr','web','ph','em'].map(i=>$('#'+i).val().trim()).filter(Boolean).map(esc).join(' &nbsp;|&nbsp; ');
+ return `<div class="px-12 pt-8 pb-2"><div class="flex items-center gap-4"><div class="w-20 h-20 shrink-0">${S.logo?`<img src="${S.logo}" class="w-20 h-20 object-contain">`:''}</div>
+ <div class="flex-1 text-center"><div class="text-3xl font-bold ${c.acc}">${esc($('#org').val())}</div><div class="text-xs text-slate-700 mt-1">${info}</div></div><div class="w-20 shrink-0"></div></div>
+ <div class="border-b-2 ${c.ln} mt-3"></div></div>`;}
+
+// ftr: পেজের ফুটার (লোগো, নাম, পৃষ্ঠা নম্বরের জায়গা) তৈরি করে
+function ftr(){const c=T[cur];
+ return `<div class="px-12 pb-6 pt-2"><div class="border-t ${c.ln} pt-2 flex items-center justify-between text-xs text-slate-700">
+ <div class="flex items-center gap-2">${S.flogo?`<img src="${S.flogo}" class="h-6 object-contain">`:''}<span class="font-semibold">${esc($('#forg').val())}</span></div><span class="pn"></span></div></div>`;}
+
+// page: হেডার, মূল অংশ ও ফুটারসহ একটি খালি A4 পেজ (794×1122 পিক্সেল) বানায়
+function page(){const $p=$(`<div class="pg relative flex flex-col w-[794px] h-[1122px] shrink-0 overflow-hidden bg-white text-slate-900">${hdr()}<div class="mn relative flex-1 overflow-hidden"><div class="bgl absolute inset-0"></div><div class="ct relative h-full overflow-hidden px-12 py-4"></div></div>${ftr()}</div>`);
+ if(S.bg)$p.find('.bgl').css({backgroundImage:`url(${S.bg})`,backgroundSize:'cover',backgroundPosition:'center'});return $p;}
+
+// blocks: স্মারক নং, তারিখ, মূল লেখা ও স্বাক্ষরকে আলাদা আলাদা ব্লকে সাজায়
+function blocks(){const b=[];
+ const ru=$('#uref').is(':checked'),du=$('#udt').is(':checked'),dv=$('#dt').val();
+ if(ru||du){b.push($(`<div class="flex justify-between text-sm mb-4"><div>${ru?'স্মারক নং: '+esc($('#ref').val()):''}</div><div>${du&&dv?'তারিখ: '+bn(new Date(dv).toLocaleDateString('en-GB')):''}</div></div>`));}
+ const $t=$('<div>').html($('#ed').html());
+ $t.contents().each(function(){const $n=$(this);let $e;
+  if(this.nodeType==3){if(!this.nodeValue.trim())return;$e=$('<div>').text(this.nodeValue);}else $e=$n.clone();
+  b.push($e.addClass('text-sm leading-7 '+LST));});
+ const $s=$('<div class="flex flex-wrap justify-between gap-6 pt-12"></div>');
+ $('#sigs .sg').each(function(){const $r=$(this),fs=$r.find('.ss').val()+'px',col=$r.find('.sc').val(),im=$r.data('img');
+  $s.append(`<div class="text-center min-w-[140px]" style="font-size:${fs};color:${col}"><div class="h-14 flex items-end justify-center">${im?`<img src="${im}" class="max-h-14 object-contain">`:''}</div><div class="font-semibold">${esc($r.find('.sn').val())}</div><div>${esc($r.find('.sd').val())}</div></div>`);});
+ if($('#sigs .sg').length)b.push($s);return b;}
+
+// build: ব্লকগুলো পেজে বসায়; জায়গা না হলে নতুন পেজ খোলে এবং পৃষ্ঠা নম্বর দেয়
+function build($t){$t.empty();let $p=page().appendTo($t),$m=$p.find('.ct');
+ blocks().forEach($b=>{$m.append($b);
+  if($m[0].scrollHeight>$m[0].clientHeight+1&&$m.children().length>1){$b.detach();$p=page().appendTo($t);$m=$p.find('.ct').append($b);}});
+ const $a=$t.children();$a.each((i,p)=>$(p).find('.pn').text(`পৃষ্ঠা ${bn(i+1)} / ${bn($a.length)}`));}
+
+// render: ডান পাশের লাইভ প্রিভিউ তৈরি করে এবং স্ক্রিন অনুযায়ী ছোট-বড় করে
+function render(){build($('#pages'));
+ const k=Math.min(1,($('#pane').width()-32)/794);
+ $('#pages').css('transform',`scale(${k})`);$('#wrap').css({width:794*k,height:$('#pages').outerHeight()*k});}
+
+// sched: টাইপ করার সময় বারবার রেন্ডার না করে একটু থেমে রেন্ডার করে
+const sched=()=>{clearTimeout(timer);timer=setTimeout(render,120);};
+
+// makePdf: প্রতিটি পেজের ছবি তুলে (ব্রাউজার যেমন দেখায় তেমন) A4 পিডিএফে পুরো পাতা জুড়ে বসায়
+async function makePdf(){
+ build($('#off'));
+ await document.fonts.ready; // বাংলা ফন্ট লোড হওয়া পর্যন্ত অপেক্ষা
+ await Promise.all($('#off img').get().map(i=>i.decode().catch(()=>{}))); // ছবি লোডের অপেক্ষা
+ const doc=new window.jspdf.jsPDF({unit:'mm',format:'a4',orientation:'portrait'});
+ const opt={width:794,height:1122,pixelRatio:2,quality:.98,backgroundColor:'#ffffff'};
+ const pages=$('#off').children().get();
+ for(let i=0;i<pages.length;i++){
+  await htmlToImage.toJpeg(pages[i],opt); // Safari-তে প্রথমবার ছবি বাদ পড়তে পারে, তাই একবার আগাম চালানো
+  const data=await htmlToImage.toJpeg(pages[i],opt);
+  if(i>0)doc.addPage();
+  doc.addImage(data,'JPEG',0,0,210,297); // A4 = 210×297 মিমি
+ }
+ return doc.output('blob');
+}
+
+// saveFile: তৈরি হওয়া পিডিএফ ফাইলটি ডাউনলোড করায়
+async function saveFile(blob){
+ const d=window.claude?await window.claude.use('downloads'):null;
+ if(d){await d.save({filename:'statement.pdf',data:blob});return;}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='statement.pdf';
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+
+// শুরুতে: ইনপুটে ডিজাইন যোগ, আজকের তারিখ ও একটি নমুনা স্বাক্ষর বসানো
+$('.f').addClass(F);$('.lb').addClass('font-medium');$('.btn').addClass('font-semibold');
+$('#dt').val(new Date().toLocaleDateString('en-CA'));
+sigRow();$('#sigs .sn').val('মোঃ আব্দুল করিম');$('#sigs .sd').val('প্রধান শিক্ষক');
+
+// থিম বাটনে ক্লিক করলে থিম বদলায়
+$('#tg,#ts,#tb').on('click',function(){theme($(this).data('t'));});
+// "যোগ করুন" বাটনে নতুন স্বাক্ষর সারি
+$('#addsig').on('click',()=>{sigRow();render();});
+// স্বাক্ষর: ✕ দিলে সারি মোছে, ছবি দিলে সংরক্ষণ করে, লেখা/রঙ বদলালে প্রিভিউ আপডেট
+$('#sigs').on('click','.rm',function(){$(this).closest('.sg').remove();render();})
+ .on('change','.si',function(){const $r=$(this).closest('.sg');img(this.files[0],d=>{$r.data('img',d);render();});})
+ .on('input change','.f,.sc',sched);
+// হেডার লোগো, ফুটার লোগো ও ব্যাকগ্রাউন্ড ছবি আপলোড
+$('#logo').on('change',function(){img(this.files[0],d=>{S.logo=d;render();});});
+$('#flogo').on('change',function(){img(this.files[0],d=>{S.flogo=d;render();});});
+$('#bg').on('change',function(){img(this.files[0],d=>blurImg(d,z=>{S.bg=z;render();}));});
+// "মুছুন" বাটনে সংশ্লিষ্ট ছবি সরানো
+$('#logox').on('click',()=>{S.logo='';$('#logo').val('');render();});
+$('#flogox').on('click',()=>{S.flogo='';$('#flogo').val('');render();});
+$('#sigs').on('click','.six',function(){const $r=$(this).closest('.sg');$r.removeData('img').find('.si').val('');render();});
+$('#bgx').on('click',()=>{S.bg='';$('#bg').val('');render();});
+// টুলবার: বোল্ড, ইটালিক, অ্যালাইনমেন্ট, তালিকা (mousedown আটকানো হয় যাতে সিলেকশন না হারায়)
+$('.tb').on('mousedown',e=>e.preventDefault()).on('click',function(){document.execCommand($(this).data('c'));render();});
+// ফন্ট সাইজ পরিবর্তন
+$('#fs').on('change',function(){if(this.value)document.execCommand('fontSize',false,this.value);this.value='';render();});
+// যেকোনো লেখা বদলালে লাইভ প্রিভিউ আপডেট
+$('input,#ed').not('[type=file],#sigs *').on('input change',sched);
+// স্ক্রিনের সাইজ বদলালে প্রিভিউ আবার সাজানো
+$(window).on('resize',render);
+
+// পিডিএফ বাটন: পিডিএফ বানিয়ে ডাউনলোড করে; কাজ চলাকালে বাটন বন্ধ রাখে
+$('#pdf').on('click',async function(){
+ const $b=$(this).prop('disabled',true).text('তৈরি হচ্ছে…');
+ try{await saveFile(await makePdf());}
+ catch(e){if(!e||e.code!=='declined'){console.error(e);alert('ডাউনলোড ব্যর্থ হয়েছে');}}
+ finally{$b.prop('disabled',false).text('⬇ পিডিএফ ডাউনলোড');$('#off').empty();}
+});
+
+// প্রথমবার গ্রিন থিম চালু (সাথে প্রিভিউও তৈরি হয়)
+theme('green');
+});
+</script>
+</body>
+</html>
