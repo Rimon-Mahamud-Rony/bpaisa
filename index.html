@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>লাইভ নোট-প্যাড</title>
+<title>BPAISA Note Pad</title>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" crossorigin="anonymous">
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <script>tailwind.config={theme:{borderRadius:{none:'0',sm:'0',DEFAULT:'0',md:'0',lg:'0',xl:'0','2xl':'0','3xl':'0',full:'0'},extend:{fontFamily:{sans:['"Hind Siliguri"','sans-serif']}}}}</script>
@@ -14,13 +14,14 @@
 <body class="font-sans">
 <div id="app" class="h-screen flex flex-col">
   <div id="bar" class="flex flex-wrap items-center justify-between gap-2 px-4 py-2">
-    <h1 class="font-bold text-lg">📝 লাইভ নোট-প্যাড</h1>
+    <h1 class="font-bold text-lg">BPAISA Note Pad</h1>
     <div class="flex items-center gap-2">
       <button id="tg" data-t="green" class="rounded-full bg-emerald-500 ring-2 ring-white w-7 h-7" title="গ্রিন থিম"></button>
       <button id="ts" data-t="sky" class="rounded-full bg-sky-300 ring-2 ring-white w-7 h-7" title="আকাশী থিম"></button>
       <button id="tb" data-t="bw" class="bg-black ring-2 ring-white w-7 h-7" title="সাদা-কালো থিম"></button>
       <button id="pdf" class="rounded-md bg-white text-slate-800 font-semibold px-3 py-1.5 text-sm hover:bg-slate-100">⬇ পিডিএফ ডাউনলোড</button>
     </div>
+    <a href="https://github.com/Rimon-Mahamud-Rony/" target="_blank" class="text-white hover:underline">developed by rimon</a>
   </div>
   <div class="flex-1 flex flex-col md:flex-row min-h-0">
     <!-- EDIT -->
@@ -28,12 +29,12 @@
       <section class="card border rounded-lg p-3 space-y-2">
         <h2 class="font-bold">১. হেডার</h2>
         <div class="flex items-end gap-2"><label class="lb block text-sm">লোগো <input id="logo" type="file" accept="image/*" class="block text-xs mt-1"></label><button id="logox" class="bg-red-500 hover:bg-red-700 text-white font-semibold cursor-pointer px-2 py-1 text-xs">মুছুন</button></div>
-        <input id="org" class="f" placeholder="প্রতিষ্ঠানের নাম" value="আদর্শ উচ্চ বিদ্যালয়">
+        <input id="org" class="f" placeholder="প্রতিষ্ঠানের নাম" value="বাংলাদেশ পাবলিক অ্যাডমিনিস্ট্রেশন আইসিটি সার্ভিস অ্যাসোসিয়েশন">
         <div class="grid grid-cols-2 gap-2">
-          <input id="addr" class="f" placeholder="ঠিকানা" value="ধানমন্ডি, ঢাকা">
-          <input id="web" class="f" placeholder="ওয়েবসাইট" value="www.adarsha.edu.bd">
+          <input id="addr" class="f" placeholder="ঠিকানা" value="সেগুনবাগিচা, ঢাকা">
+          <input id="web" class="f" placeholder="ওয়েবসাইট" value="www.bpaisa.org">
           <input id="ph" class="f" placeholder="ফোন" value="০১৭০০-০০০০০০">
-          <input id="em" class="f" placeholder="ইমেইল" value="info@adarsha.edu.bd">
+          <input id="em" class="f" placeholder="ইমেইল" value="bpaisa@gmail.com">
         </div>
       </section>
       <section class="card border rounded-lg p-3 space-y-2">
@@ -67,7 +68,7 @@
       <section class="card border rounded-lg p-3 space-y-2">
         <h2 class="font-bold">৪. ফুটার</h2>
         <div class="flex items-end gap-2"><label class="lb block text-sm">ফুটার লোগো <input id="flogo" type="file" accept="image/*" class="block text-xs mt-1"></label><button id="flogox" class="bg-red-500 hover:bg-red-700 text-white font-semibold cursor-pointer px-2 py-1 text-xs">মুছুন</button></div>
-        <input id="forg" class="f" placeholder="প্রতিষ্ঠানের নাম" value="আদর্শ উচ্চ বিদ্যালয়">
+        <input id="forg" class="f" placeholder="প্রতিষ্ঠানের নাম" value="bpaisa">
       </section>
     </div>
     <!-- PREVIEW -->
