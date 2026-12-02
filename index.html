@@ -105,10 +105,74 @@ const esc=s=>$('<i>').text(s).html();
 function img(file,cb){if(!file)return;const r=new FileReader();r.onload=e=>cb(e.target.result);r.readAsDataURL(file);}
 
 // blurImg: ব্যাকগ্রাউন্ড ছবিকে ঝাপসা ও হালকা করে, যাতে লেখা স্পষ্ট পড়া যায়
-function blurImg(src,cb){const im=new Image();im.onload=()=>{const sw=40,sh=Math.max(1,Math.round(sw*im.height/im.width)),bw=600,bh=Math.round(bw*im.height/im.width);
- const s=document.createElement('canvas');s.width=sw;s.height=sh;s.getContext('2d').drawImage(im,0,0,sw,sh);
- const b=document.createElement('canvas');b.width=bw;b.height=bh;const x=b.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(s,0,0,bw,bh);
- x.fillStyle='rgba(255,255,255,.65)';x.fillRect(0,0,bw,bh);cb(b.toDataURL('image/jpeg',.8));};im.src=src;}
+// function blurImg(src,cb) {
+  
+//   const im=new Image();
+  
+//   im.onload=()=>{
+
+//     const sw=40,
+    
+//     sh=Math.max(1,Math.round(sw*im.height/im.width)),
+    
+//     bw=600,bh=Math.round(bw*im.height/im.width);
+    
+//     const s=document.createElement('canvas');
+    
+//     s.width=sw;
+    
+//     s.height=sh;
+    
+//     s.getContext('2d').drawImage(im,0,0,sw,sh);
+    
+//     const b=document.createElement('canvas');
+    
+//     b.width=bw;
+//     b.height=bh;
+    
+//     const x=b.getContext('2d');
+//     x.imageSmoothingEnabled=true;
+//     x.imageSmoothingQuality='high';
+    
+//     x.drawImage(s,0,0,bw,bh);
+    
+//     x.fillStyle='rgba(255,255,255,.9)';
+    
+//     x.fillRect(0,0,bw,bh);
+    
+//     cb(b.toDataURL('image/jpeg',.8));
+//   };
+//   im.src=src;
+// }
+
+function blurImg(src, cb) {
+    const im = new Image();
+
+    im.onload = () => {
+        const canvas = document.createElement('canvas');
+
+        canvas.width = im.naturalWidth;
+        canvas.height = im.naturalHeight;
+
+        const ctx = canvas.getContext('2d');
+
+        // Actual blur control
+        ctx.filter = 'blur(5px)';
+
+        // Draw original image without resizing
+        ctx.drawImage(im, 0, 0);
+
+        ctx.filter = 'none';
+
+        // Optional white overlay
+        ctx.fillStyle = 'rgba(255,255,255,0.95)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        cb(canvas.toDataURL('image/jpeg', 0.95));
+    };
+
+    im.src = src;
+}
 
 // theme: পুরনো থিমের রঙ সরিয়ে নতুন থিমের রঙ বসায়
 function theme(t){const o=cur;cur=t;
